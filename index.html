@@ -12,10 +12,11 @@ aside input[type=file]{font-size:12px}
 aside textarea{min-height:110px}
 @media(max-width:800px){aside{padding:18px}.layout{display:flex;flex-direction:column}}
 header .actions{align-items:center}header .actions select{width:auto;margin:0;padding:9px;background:white;border:1px solid #c5c8d4;color:#222638} @media(max-width:800px){header{height:auto;min-height:66px;flex-wrap:wrap;padding-block:10px}header .actions{flex-wrap:wrap}}
-</style></head><body><header><div><b>HALLO//SHIFT</b><small>PROFILE STUDIO</small></div><div class="actions"><button id="reset">초기화</button><select id="exportResolution" aria-label="저장 해상도"><option value="3840" selected>4K · 3840 × 2160</option><option value="5760">6K · 5760 × 3240</option><option value="7680">8K · 7680 × 4320</option><option value="1920">FHD · 1920 × 1080</option></select><button class="primary" id="save">고화질 PNG 저장</button></div></header><div class="layout"><aside><details open><summary>01 / 인물 정보</summary><div class="fields" id="info"></div></details><details open><summary>02 / 스탠딩 일러스트</summary><div class="fields"><label class="wide">이미지 업로드 (투명 PNG 권장)<input type="file" id="art" accept="image/*"></label><label class="wide">크기 <input type="range" id="zoom" min="35" max="220" value="100"></label><label>좌우 <input type="range" id="x" min="-600" max="600" value="0"></label><label>상하 <input type="range" id="y" min="-500" max="500" value="0"></label><label>회전 <input type="range" id="angle" min="-35" max="35" value="0"></label><label>잔상 불투명도 <output id="ghostValue">24%</output><input type="range" id="ghost" min="0" max="100" value="24"></label><label>잔상 블러 <output id="ghostBlurValue">16px</output><input type="range" id="ghostBlur" min="0" max="60" value="16"></label><label class="wide">잔상 이미지 (기본: 스탠딩 자동 사용 · 별도 교체 가능)<input type="file" id="ghostFile" accept="image/*"></label><button id="clearArt" class="wide">스탠딩 및 잔상 제거</button></div></details><details><summary>03 / 감정 에셋</summary><div class="fields"><label class="wide">표시 개수<select id="count"><option>4</option><option>5</option><option>6</option><option>3</option><option>2</option><option>0</option></select></label></div><div id="emotions"></div></details><details open><summary>04 / 그래픽 디자인</summary><div class="fields"><label class="wide">레이아웃<select id="layout"><option value="left">좌측 일러스트</option><option value="right">우측 일러스트</option></select></label><label>포인트<input type="color" id="accent" value="#535fc9"></label><label>보조색<input type="color" id="lav" value="#c5cbea"></label><label>배경<input type="color" id="paper" value="#f4f5f9"></label><label>강조색<input type="color" id="signal" value="#e9eb49"></label><label class="wide">텍스트 색<input type="color" id="ink" value="#222638"></label><label class="wide">배경 이미지 (선택)<input type="file" id="bg" accept="image/*"></label><button id="clearBg" class="wide">배경 이미지 제거</button></div></details></aside><main class="work"><div class="bar"><b>프로필 미리보기</b><span>16:9 / 고해상도 PNG 지원</span></div><div class="stage"><canvas id="canvas" width="1920" height="1080" aria-label="캐릭터 프로필 미리보기"></canvas></div><div class="bar"><div class="hint">스탠딩을 직접 드래그해 위치를 조절할 수 있어요. 감정 이미지별 크기와 위치는 좌측 메뉴에서 조절합니다. 감정 이름은 편집용이며 저장 이미지에는 표시되지 않습니다.<br>업로드한 이미지는 서버로 전송되지 않습니다. PNG에는 편집기와 빈 이미지 안내가 포함되지 않습니다.</div><button id="exportSmall">1280 × 720 간편 저장</button></div><div id="status" class="status" role="status"></div></main></div><script>
+</style></head><body><header><div><b>HALLO//SHIFT</b><small>PROFILE STUDIO</small></div><div class="actions"><button id="reset">초기화</button><button id="projectSave">작업 저장</button><button id="projectLoadBtn">작업 불러오기</button><input id="projectFile" type="file" accept=".json,application/json" hidden><button class="primary" id="save">최고화질 PNG 저장</button></div></header><div class="layout"><aside><details open><summary>01 / 인물 정보</summary><div class="fields" id="info"></div></details><details open><summary>02 / 스탠딩 일러스트</summary><div class="fields"><label class="wide">이미지 업로드 (투명 PNG 권장)<input type="file" id="art" accept="image/*"></label><label class="wide">크기 <input type="range" id="zoom" min="35" max="220" value="100"></label><label>좌우 <input type="range" id="x" min="-600" max="600" value="0"></label><label>상하 <input type="range" id="y" min="-500" max="500" value="0"></label><label>회전 <input type="range" id="angle" min="-35" max="35" value="0"></label><label>잔상 불투명도 <output id="ghostValue">24%</output><input type="range" id="ghost" min="0" max="100" value="24"></label><label>잔상 블러 <output id="ghostBlurValue">16px</output><input type="range" id="ghostBlur" min="0" max="60" value="16"></label><label class="wide">잔상 이미지 (기본: 스탠딩 자동 사용 · 별도 교체 가능)<input type="file" id="ghostFile" accept="image/*"></label><button id="clearArt" class="wide">스탠딩 및 잔상 제거</button></div></details><details><summary>03 / 감정 에셋</summary><div class="fields"><label class="wide">표시 개수<select id="count"><option>4</option><option>5</option><option>6</option><option>3</option><option>2</option><option>0</option></select></label></div><div id="emotions"></div></details><details open><summary>04 / 그래픽 디자인</summary><div class="fields"><label class="wide">레이아웃<select id="layout"><option value="left">좌측 일러스트</option><option value="right">우측 일러스트</option></select></label><label>포인트<input type="color" id="accent" value="#535fc9"></label><label>보조색<input type="color" id="lav" value="#c5cbea"></label><label>배경<input type="color" id="paper" value="#f4f5f9"></label><label>강조색<input type="color" id="signal" value="#e9eb49"></label><label class="wide">텍스트 색<input type="color" id="ink" value="#222638"></label><label class="wide">배경 이미지 (선택)<input type="file" id="bg" accept="image/*"></label><button id="clearBg" class="wide">배경 이미지 제거</button></div></details></aside><main class="work"><div class="bar"><b>프로필 미리보기</b><span>16:9 / 최고화질 PNG 저장</span></div><div class="stage"><canvas id="canvas" width="1920" height="1080" aria-label="캐릭터 프로필 미리보기"></canvas></div><div class="bar"><div class="hint">스탠딩을 직접 드래그해 위치를 조절할 수 있어요. 감정 이미지별 크기와 위치는 좌측 메뉴에서 조절합니다. 감정 이름은 편집용이며 저장 이미지에는 표시되지 않습니다.<br>업로드한 이미지는 서버로 전송되지 않습니다. PNG에는 편집기와 빈 이미지 안내가 포함되지 않습니다. 작업 저장은 현재 편집 상태를 로컬 JSON 파일로 저장합니다.</div></div><div id="status" class="status" role="status"></div></main></div><script>
 const $=id=>document.getElementById(id), c=$('canvas'); let ctx=c.getContext('2d'); let renderScale=1;
 const defaults={name:'이름',english:'CODENAME',faction:'VANTAGE',division:'B01 전술실행부',role:'POSITION',grade:'G3 / Senior Specialist',aspect:'STANDARD / 일반형',origin:'국적',age:'--세',height:'---cm',quote:'(한마디)',bio:'캐릭터 소개를 입력해주세요.'};
 const labels={name:'한글 이름',english:'영문 이름 / 코드네임',faction:'소속',division:'부서',role:'직책',grade:'직급',aspect:'이형질',origin:'국적 / 출신',age:'나이',height:'신장',quote:'한마디',bio:'소개'};
+const EXPORT_WIDTH=7680, PROJECT_VERSION=1;
 const roleGroups={
  'A01 전략운영본부':['작전통제관','정보분석관','핸들러','상황실 요원'],
  'B01 전술실행부':['돌격수','정찰요원','저격수','침투요원','팀리더','HEAVY GUNNER'],
@@ -39,11 +40,58 @@ for(const [id,v] of Object.entries(defaults)){
  }else{let e=document.createElement(id==='bio'?'textarea':'input');e.id=id;e.value=v;e.maxLength=id==='bio'?220:id==='quote'?75:60;l.append(e)}
  $('info').append(l);
 }
-let images={art:null,ghostFile:null,bg:null}, emos=Array.from({length:6},()=>null), pending={};const emoDefaults=['기본','웃음','슬픔','분노','사랑','놀람'];
-for(let i=0;i<6;i++){let d=document.createElement('div');d.className='emo';d.innerHTML=`<label>표정 ${i+1} (편집용 이름)<input id="el${i}" value="${emoDefaults[i]}" maxlength="12"></label><label>이미지<input id="ef${i}" type="file" accept="image/*"></label><div class="fields"><label class="wide">확대<input id="ez${i}" type="range" min="100" max="300" value="100"></label><label>좌우<input id="ex${i}" type="range" min="-100" max="100" value="0"></label><label>상하<input id="ey${i}" type="range" min="-100" max="100" value="0"></label></div><button type="button" id="ec${i}">이미지 제거</button>`;$('emotions').append(d);$('ef'+i).onchange=()=>load($('ef'+i),im=>emos[i]=im);$('ec'+i).onclick=()=>{pending['ef'+i]=null;emos[i]=null;$('ef'+i).value='';draw()}}
-function load(el,assign){let f=el.files[0];if(!f)return;let ticket={};pending[el.id]=ticket;let url=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(url);if(pending[el.id]!==ticket)return;assign(im);draw();$('status').textContent='이미지를 적용했습니다.'};im.onerror=()=>{URL.revokeObjectURL(url);$('status').textContent='이미지를 열 수 없습니다.'};im.src=url}
+let images={art:null,ghostFile:null,bg:null}, emos=Array.from({length:6},()=>null), pending={}, assetData={art:null,ghostFile:null,bg:null};const emoDefaults=['기본','웃음','슬픔','분노','사랑','놀람'];
+for(let i=0;i<6;i++){let d=document.createElement('div');d.className='emo';d.innerHTML=`<label>표정 ${i+1} (편집용 이름)<input id="el${i}" value="${emoDefaults[i]}" maxlength="12"></label><label>이미지<input id="ef${i}" type="file" accept="image/*"></label><div class="fields"><label class="wide">확대<input id="ez${i}" type="range" min="100" max="300" value="100"></label><label>좌우<input id="ex${i}" type="range" min="-100" max="100" value="0"></label><label>상하<input id="ey${i}" type="range" min="-100" max="100" value="0"></label></div><button type="button" id="ec${i}">이미지 제거</button>`;$('emotions').append(d);assetData['ef'+i]=null;$('ef'+i).onchange=()=>load($('ef'+i),im=>emos[i]=im);$('ec'+i).onclick=()=>{pending['ef'+i]=null;assetData['ef'+i]=null;emos[i]=null;$('ef'+i).value='';draw();$('status').textContent='감정 이미지를 제거했습니다.'}}
+function fileToDataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('파일을 읽을 수 없습니다.'));reader.readAsDataURL(file);});}
+function load(el,assign){let f=el.files[0];if(!f)return;let ticket={};pending[el.id]=ticket;let url=URL.createObjectURL(f),im=new Image();im.onload=async()=>{URL.revokeObjectURL(url);if(pending[el.id]!==ticket)return;assign(im);try{assetData[el.id]=await fileToDataURL(f)}catch(e){assetData[el.id]=null}draw();$('status').textContent='이미지를 적용했습니다.'};im.onerror=()=>{URL.revokeObjectURL(url);$('status').textContent='이미지를 열 수 없습니다.'};im.src=url}
 for(let id of Object.keys(images))$(id).onchange=()=>load($(id),im=>images[id]=im);
-function clear(id){pending[id]=null;images[id]=null;$(id).value=''}$('clearArt').onclick=()=>{clear('art');clear('ghostFile');draw()};$('clearBg').onclick=()=>{clear('bg');draw()};
+function clear(id){pending[id]=null;images[id]=null;assetData[id]=null;$(id).value=''}$('clearArt').onclick=()=>{clear('art');clear('ghostFile');draw();$('status').textContent='스탠딩과 잔상을 제거했습니다.'};$('clearBg').onclick=()=>{clear('bg');draw();$('status').textContent='배경 이미지를 제거했습니다.'};
+function snapshotProject(){
+ const values={};
+ document.querySelectorAll('input:not([type=file]), textarea, select').forEach(el=>values[el.id]=el.value);
+ return {app:'HALLOSHIFT_PROFILE_STUDIO',version:PROJECT_VERSION,savedAt:new Date().toISOString(),values,assets:assetData};
+}
+async function restoreAsset(id,dataURL){
+ if(!dataURL){
+  if(id in images){images[id]=null; if($(id)) $(id).value='';}
+  else if(/^ef\d+$/.test(id)){emos[Number(id.slice(2))]=null; if($(id)) $(id).value='';}
+  assetData[id]=null; return;
+ }
+ return new Promise(resolve=>{
+  const im=new Image();
+  im.onload=()=>{assetData[id]=dataURL; if(id in images) images[id]=im; else if(/^ef\d+$/.test(id)) emos[Number(id.slice(2))]=im; resolve();};
+  im.onerror=()=>{assetData[id]=null; resolve();};
+  im.src=dataURL;
+ });
+}
+async function saveProject(){
+ try{
+  const data=snapshotProject();
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob), a=document.createElement('a');
+  const name=(val('english')||val('name')||'profile').replace(/[^a-zA-Z0-9가-힣_-]/g,'_');
+  a.href=url; a.download=`HALLOSHIFT_${name}_project.json`; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+  $('status').textContent='작업 파일을 로컬에 저장했습니다.';
+ }catch(e){$('status').textContent='작업 저장 실패: '+e.message;}
+}
+async function loadProjectFile(file){
+ if(!file) return;
+ try{
+  const raw=await file.text();
+  const data=JSON.parse(raw);
+  if(!data || data.app!=='HALLOSHIFT_PROFILE_STUDIO') throw new Error('지원하지 않는 작업 파일입니다.');
+  const values=data.values||{};
+  for(const [id,v] of Object.entries(values)){
+    const el=$(id); if(!el) continue; el.value=v;
+  }
+  document.querySelectorAll('#info select').forEach(el=>el.dispatchEvent(new Event('change')));
+  const assets=data.assets||{};
+  for(const key of Object.keys(assetData)) await restoreAsset(key, assets[key]||null);
+  draw();
+  $('status').textContent='작업 파일을 불러왔습니다.';
+ }catch(e){$('status').textContent='작업 불러오기 실패: '+e.message;}
+}
 const val=id=>$(id).value===customKey?($(id+'Custom')?.value||''):$(id).value, n=id=>Number(val(id));function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h)}function poly(points,color){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=color;ctx.fill()}function line(x,y,X,Y,color,w=1){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
 const sans='"Noto Sans KR", Arial, sans-serif', display='"Archivo Black", "Arial Black", Arial, sans-serif';function tracking(size,font){return font===display?-size*.045:font==='monospace'?-size*.018:-size*.035}
 function measure(s,size,font){return ctx.measureText(s).width+(typeof ctx.letterSpacing==='string'?0:Math.max(0,Array.from(s).length-1)*tracking(size,font))}
@@ -91,24 +139,29 @@ let count=n('count');if(count){let gap=10,sz=Math.min(190,Math.floor((tw-(count-
 for(let e of document.querySelectorAll('input:not([type=file]),textarea,select'))e.addEventListener('input',drawEvent);function drawEvent(){draw(false)}
 let drag=null;c.addEventListener('pointerdown',e=>{if(!images.art)return;let r=c.getBoundingClientRect(),xx=(e.clientX-r.left)*1920/r.width;let right=val('layout')==='right';if(right?xx<850:xx>1000)return;drag={x:e.clientX,y:e.clientY,ox:n('x'),oy:n('y')};c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(!drag)return;let ratio=1920/c.getBoundingClientRect().width;$('x').value=drag.ox+(e.clientX-drag.x)*ratio;$('y').value=drag.oy+(e.clientY-drag.y)*ratio;draw()});c.addEventListener('pointerup',()=>drag=null);c.addEventListener('pointercancel',()=>drag=null);
 let saving=false;
-async function save(w){
+async function savePNG(){
  if(saving)return;
  saving=true; const status=$('status'), previewCtx=ctx; let out;
- $('save').disabled=true;$('exportSmall').disabled=true;
+ $('save').disabled=true;$('projectSave').disabled=true;$('projectLoadBtn').disabled=true;
  try{
-  status.textContent=`${w} × ${w*9/16} PNG 렌더링 중…`;
+  status.textContent=`최고화질 ${EXPORT_WIDTH} × ${EXPORT_WIDTH*9/16} PNG 렌더링 중…`;
   await document.fonts.ready;
   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-  out=document.createElement('canvas');out.width=w;out.height=w*9/16;
+  out=document.createElement('canvas');out.width=EXPORT_WIDTH;out.height=EXPORT_WIDTH*9/16;
   const outputCtx=out.getContext('2d');if(!outputCtx)throw new Error('캔버스를 생성할 수 없습니다.');
-  try{ctx=outputCtx;renderScale=w/1920;draw(true)}finally{ctx=previewCtx;renderScale=1;}
+  try{ctx=outputCtx;renderScale=EXPORT_WIDTH/1920;draw(true)}finally{ctx=previewCtx;renderScale=1;}
   const blob=await new Promise(resolve=>out.toBlob(resolve,'image/png'));
-  if(!blob)throw new Error('이미지 생성 실패. 더 낮은 해상도를 선택해 주세요.');
+  if(!blob)throw new Error('이미지 생성 실패. 브라우저 메모리가 부족할 수 있습니다.');
   let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;
-  a.download='HALLOSHIFT_'+(val('english')||'profile').replace(/[^a-zA-Z0-9가-힣_-]/g,'_')+'_'+w+'px.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
-  status.textContent=`${w} × ${w*9/16} PNG 저장 요청 완료 (${(blob.size/1048576).toFixed(1)} MB).`;
+  a.download='HALLOSHIFT_'+(val('english')||'profile').replace(/[^a-zA-Z0-9가-힣_-]/g,'_')+'_'+EXPORT_WIDTH+'px.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+  status.textContent=`최고화질 PNG 저장 완료 (${EXPORT_WIDTH} × ${EXPORT_WIDTH*9/16}, ${(blob.size/1048576).toFixed(1)} MB).`;
  }catch(e){status.textContent='PNG 저장 실패: '+e.message;}
- finally{ctx=previewCtx;renderScale=1;if(out){out.width=1;out.height=1;}saving=false;$('save').disabled=false;$('exportSmall').disabled=false;}
+ finally{ctx=previewCtx;renderScale=1;if(out){out.width=1;out.height=1;}saving=false;$('save').disabled=false;$('projectSave').disabled=false;$('projectLoadBtn').disabled=false;}
 }
-$('save').onclick=()=>save(Number($('exportResolution').value));$('exportSmall').onclick=()=>save(1280);$('reset').onclick=()=>{if(!confirm('입력값과 이미지를 초기화할까요?'))return;location.reload()};draw();document.fonts.ready.then(()=>draw());
+$('save').onclick=()=>savePNG();
+$('projectSave').onclick=()=>saveProject();
+$('projectLoadBtn').onclick=()=>$('projectFile').click();
+$('projectFile').onchange=async e=>{await loadProjectFile(e.target.files[0]); e.target.value='';};
+$('reset').onclick=()=>{if(!confirm('입력값과 이미지를 초기화할까요?'))return;location.reload()};
+draw();document.fonts.ready.then(()=>draw());
 </script></body></html>
