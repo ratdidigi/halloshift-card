@@ -38,7 +38,7 @@ for(const [id,v] of Object.entries(defaults)){
  }else{let e=document.createElement(id==='bio'?'textarea':'input');e.id=id;e.value=v;e.maxLength=id==='bio'?220:id==='quote'?75:60;l.append(e)}
  $('info').append(l);
 }
-let images={art:null,ghostFile:null,bg:null}, emos=Array.from({length:6},()=>null), pending={};const emoDefaults=['기본','웃음','슬픔','분노','사','놀람'];
+let images={art:null,ghostFile:null,bg:null}, emos=Array.from({length:6},()=>null), pending={};const emoDefaults=['기본','웃음','슬픔','분노','사랑','놀람'];
 for(let i=0;i<6;i++){let d=document.createElement('div');d.className='emo';d.innerHTML=`<label>표정 ${i+1}<input id="el${i}" value="${emoDefaults[i]}" maxlength="12"></label><label>이미지<input id="ef${i}" type="file" accept="image/*"></label><div class="fields"><label class="wide">확대<input id="ez${i}" type="range" min="100" max="300" value="100"></label><label>좌우<input id="ex${i}" type="range" min="-100" max="100" value="0"></label><label>상하<input id="ey${i}" type="range" min="-100" max="100" value="0"></label></div><button type="button" id="ec${i}">이미지 제거</button>`;$('emotions').append(d);$('ef'+i).onchange=()=>load($('ef'+i),im=>emos[i]=im);$('ec'+i).onclick=()=>{pending['ef'+i]=null;emos[i]=null;$('ef'+i).value='';draw()}}
 function load(el,assign){let f=el.files[0];if(!f)return;let ticket={};pending[el.id]=ticket;let url=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(url);if(pending[el.id]!==ticket)return;assign(im);draw();$('status').textContent='이미지를 적용했습니다.'};im.onerror=()=>{URL.revokeObjectURL(url);$('status').textContent='이미지를 열 수 없습니다.'};im.src=url}
 for(let id of Object.keys(images))$(id).onchange=()=>load($(id),im=>images[id]=im);
