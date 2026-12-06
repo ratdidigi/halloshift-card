@@ -173,9 +173,9 @@ function drawVertical(exporting=false){
  const logo=images[val('vLogoMode')==='dark'?'vLogoDark':'vLogoNormal'],lw=n('vLogoSize'),la=val('vLogoAlign'),lx=la==='left'?72:la==='center'?(W-lw)/2:W-72-lw;
  if(logo){const z=Math.min(lw/logo.width,112/logo.height),ww=logo.width*z,hh=logo.height*z;ctx.drawImage(logo,lx+(la==='right'?lw-ww:la==='center'?(lw-ww)/2:0),66,ww,hh)}else{text('HALLO//SHIFT',lx,77,35,I,400,display,lw)}
  const stars=Math.max(0,Math.min(6,n('starCount')));for(let j=0;j<stars;j++){const pts=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?12:26;pts.push([91+j*58+Math.cos(a)*r,220+Math.sin(a)*r])}poly(pts,val('starColor'))}
- const codeY=stars?252:203,nameY=stars?378:329,roleY=stars?455:406,quoteY=stars?515:466;
- text(val('english').toUpperCase(),67,codeY,94,I,400,display,940);
- text(val('name'),70,nameY,54,A,900,sans,935);
+ const codeY=stars?252:203,nameY=stars?342:293,roleY=stars?419:370,quoteY=stars?479:430;
+ text(val('english').toUpperCase(),67,codeY,94,A,400,display,940);
+ text(val('name'),70,nameY,54,I,900,sans,935);
  const role=[val('faction'),val('division'),val('role')].filter(Boolean).join('  /  ');if(role){rect(70,roleY,7,34,A);text(role,89,roleY-2,25,I,800,sans,920)}
  const q=val('quote');if(q){text('“',66,quoteY-9,60,A,900,'Georgia');wrap(q,113,quoteY+8,870,31,41,I,2,600)}
  let count=n('count'), slots=Array.from({length:count},(_,i)=>i).filter(i=>!exporting||emos[i]);let gap=14,sz=Math.min(n('vFaceSize'),side==='bottom'?Math.floor((936-(slots.length-1)*gap)/Math.max(1,slots.length)):Math.floor((1120-(slots.length-1)*gap)/Math.max(1,slots.length)));let total=slots.length*sz+Math.max(0,slots.length-1)*gap;slots.forEach((i,j)=>{let x=side==='bottom'?(W-total)/2+j*(sz+gap):side==='left'?70:W-70-sz,y=side==='bottom'?1770-sz:(650+(1120-total)/2)+j*(sz+gap);rect(x-3,y-3,sz+6,sz+6,F);ctx.save();ctx.globalAlpha=.20;rect(x,y,sz,sz,A);ctx.restore();if(emos[i])cover(emos[i],x,y,sz,sz,n('ez'+i)/100,n('ex'+i),n('ey'+i));else text(String(i+1).padStart(2,'0'),x+10,y+10,19,A,600,'monospace')});
