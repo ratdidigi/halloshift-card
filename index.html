@@ -172,10 +172,15 @@ function drawVertical(exporting=false){
  if(art){const scale=Math.min(970/art.width,artH/art.height)*n('vZoom')/100,w=art.width*scale,h=art.height*scale;ctx.save();ctx.translate(artX+n('vX'),artY+n('vY'));ctx.rotate(n('vAngle')*Math.PI/180);ctx.shadowColor='#22263824';ctx.shadowBlur=14*renderScale;ctx.drawImage(art,-w/2,-h/2,w,h);ctx.restore()}else if(!exporting){ctx.save();ctx.setLineDash([12,12]);ctx.strokeStyle=A;ctx.strokeRect(artX-230,490,460,1030);ctx.restore();text('전신 일러스트',artX-110,920,34,A,800)}
  // Text and logo stay above the figure. No biography or information grid.
  const logo=images[val('vLogoMode')==='dark'?'vLogoDark':'vLogoNormal'],lw=n('vLogoSize'),la=val('vLogoAlign'),lx=la==='left'?72:la==='center'?(W-lw)/2:W-72-lw;
- if(logo){const z=Math.min(lw/logo.width,112/logo.height),ww=logo.width*z,hh=logo.height*z;ctx.drawImage(logo,lx+(la==='right'?lw-ww:la==='center'?(lw-ww)/2:0),66,ww,hh)}else{text('HALLO//SHIFT',lx,77,35,I,400,display,lw)}
- const stars=Math.max(0,Math.min(6,n('starCount')));for(let j=0;j<stars;j++){const pts=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?12:26;pts.push([91+j*58+Math.cos(a)*r,220+Math.sin(a)*r])}poly(pts,val('starColor'))}
- const codeY=stars?252:203,nameY=stars?342:293,roleY=stars?419:370,quoteY=stars?479:430;
- text(val('english').toUpperCase(),67,codeY,94,A,400,display,940);
+ const stars=Math.max(0,Math.min(6,n('starCount'))), aligned=la==='right';
+ const codeY=aligned?120:(stars?252:203),nameY=codeY+90,roleY=codeY+167,quoteY=codeY+227;
+ const code=val('english').toUpperCase(), codeWidth=aligned?lx-67-26:940;
+ // Align the right-hand logo to the star row (not the codename).
+ const starY=aligned?84:220;
+ const logoMid=stars?starY:84;
+ if(logo){const z=Math.min(lw/logo.width,112/logo.height),ww=logo.width*z,hh=logo.height*z;ctx.drawImage(logo,lx+(la==='right'?lw-ww:la==='center'?(lw-ww)/2:0),aligned?logoMid-hh/2:66,ww,hh)}else{text('HALLO//SHIFT',lx,aligned?logoMid-18:77,35,I,400,display,lw)}
+ for(let j=0;j<stars;j++){const pts=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,r=k%2?12:26;pts.push([91+j*58+Math.cos(a)*r,starY+Math.sin(a)*r])}poly(pts,val('starColor'))}
+ text(code,67,codeY,94,A,400,display,codeWidth);
  text(val('name'),70,nameY,54,I,900,sans,935);
  const role=[val('faction'),val('division'),val('role')].filter(Boolean).join('  /  ');if(role){rect(70,roleY,7,34,A);text(role,89,roleY-2,25,I,800,sans,920)}
  const q=val('quote');if(q){text('“',66,quoteY-9,60,A,900,'Georgia');wrap(q,113,quoteY+8,870,31,41,I,2,600)}
